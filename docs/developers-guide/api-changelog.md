@@ -25,7 +25,17 @@ summary: Breaking changes to the Metabase API, listed by release.
   `PUT /api/table/:id`, `PUT /api/table` and the Data Studio bulk table edit answer `data_authority: null` the same
   way.
 
+- The `GET` endpoints under `/api/ee/content-diagnostics` that return findings, for example
+  `GET /api/ee/content-diagnostics/stale`, now return `can_write_entity` in each finding. This field replaces
+  `can_write`. The value did not change. It shows if the user can write to the entity of the finding. If the value is
+  `true`, the user can move the entity to the trash. A user can dismiss a finding that they can see, also when the
+  value is `false`.
+
 ## Metabase 0.65.0
+
+- `POST /api/notification/unsubscribe/undo` and `POST /api/pulse/unsubscribe/undo` require the `undo_token`
+  from the corresponding successful unsubscribe response. Send that token within five minutes. The email
+  link's `hash` can still be used to unsubscribe.
 
 - `POST /api/transform` and `PUT /api/transform/:id` answer a target table that already exists with
   `409 Conflict` instead of `403 Forbidden`. The message, "A table with that name already exists.", is unchanged.
